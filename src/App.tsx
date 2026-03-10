@@ -106,13 +106,13 @@ export default function App() {
         </div>
       </nav>
 
-      <main className="max-w-5xl mx-auto px-6 py-12 sm:py-20">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-20">
         {/* Hero Section */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-6"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-4 sm:mb-6"
           >
             <Sparkles className="w-3 h-3" />
             Micro-SaaS für lokale Helden
@@ -121,18 +121,18 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1]"
+            className="text-3xl sm:text-6xl font-extrabold tracking-tight mb-4 sm:mb-6 leading-[1.15] sm:leading-[1.1]"
           >
-            Antworte auf Google-Bewertungen <br />
-            <span className="text-emerald-600">in Sekunden, nicht Minuten.</span>
+            Antworte auf Google-Bewertungen <br className="hidden sm:block" />
+            <span className="text-emerald-600 font-black">in Sekunden.</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-lg text-gray-600 max-w-2xl mx-auto mb-10"
+            className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto mb-8 sm:mb-10 px-2"
           >
-            ReviewReflex nutzt KI, um perfekte, SEO-optimierte Antworten auf deine Kundenbewertungen zu schreiben. Steigere dein Ranking und gewinne das Vertrauen deiner Kunden.
+            ReviewReflex nutzt KI, um perfekte, SEO-optimierte Antworten auf deine Kundenbewertungen zu schreiben. Steigere dein Ranking und gewinne Vertrauen.
           </motion.p>
         </div>
 
@@ -141,27 +141,27 @@ export default function App() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-3xl shadow-2xl shadow-emerald-900/5 border border-black/5 overflow-hidden mb-24"
+          className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl shadow-emerald-900/5 border border-black/5 overflow-hidden mb-16 sm:mb-24"
         >
-          <div className="p-6 sm:p-10">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                <Star className="text-emerald-600 w-5 h-5 fill-emerald-600" />
+          <div className="p-5 sm:p-10">
+            <div className="flex items-center gap-3 mb-5 sm:mb-6">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-emerald-100 flex items-center justify-center">
+                <Star className="text-emerald-600 w-4 h-4 sm:w-5 sm:h-5 fill-emerald-600" />
               </div>
-              <h2 className="text-xl font-bold">Bewertung einfügen</h2>
+              <h2 className="text-lg sm:text-xl font-bold">Bewertung einfügen</h2>
             </div>
 
-            <div className="relative mb-6">
+            <div className="relative mb-5 sm:mb-6">
               <textarea
                 value={reviewText}
                 onChange={(e) => setReviewText(e.target.value)}
                 placeholder="Kopiere eine Google-Bewertung hier hinein..."
-                className="w-full h-40 p-6 rounded-2xl bg-gray-50 border border-gray-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none resize-none text-lg"
+                className="w-full h-32 sm:h-40 p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-gray-50 border border-gray-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none resize-none text-base sm:text-lg"
               />
               <button
                 onClick={generateResponses}
                 disabled={isLoading || !reviewText.trim()}
-                className="absolute bottom-4 right-4 bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-emerald-600/20"
+                className="w-full sm:w-auto sm:absolute sm:bottom-4 sm:right-4 mt-3 sm:mt-0 bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-emerald-600/20"
               >
                 {isLoading ? (
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -224,52 +224,52 @@ export default function App() {
         </motion.div>
 
         {/* Features / Why Section */}
-        <div id="features" className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-24">
-          <div className="space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-white shadow-sm border border-black/5 flex items-center justify-center">
-              <TrendingUp className="text-emerald-600 w-6 h-6" />
+        <div id="features" className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 mb-16 sm:mb-24">
+          <div className="space-y-3 sm:space-y-4">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white shadow-sm border border-black/5 flex items-center justify-center">
+              <TrendingUp className="text-emerald-600 w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="text-xl font-bold">SEO-Boost</h3>
-            <p className="text-gray-500 leading-relaxed">
-              Google bevorzugt Unternehmen, die aktiv auf Bewertungen reagieren. Steige in den Suchergebnissen nach oben.
+            <h3 className="text-lg sm:text-xl font-bold">SEO-Boost</h3>
+            <p className="text-sm sm:text-base text-gray-500 leading-relaxed">
+              Google bevorzugt Unternehmen, die aktiv reagieren. Steige in den Suchergebnissen nach oben.
             </p>
           </div>
-          <div className="space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-white shadow-sm border border-black/5 flex items-center justify-center">
-              <Clock className="text-emerald-600 w-6 h-6" />
+          <div className="space-y-3 sm:space-y-4">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white shadow-sm border border-black/5 flex items-center justify-center">
+              <Clock className="text-emerald-600 w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="text-xl font-bold">Zeitersparnis</h3>
-            <p className="text-gray-500 leading-relaxed">
-              Verwandle Stunden mühsamer Schreibarbeit in Sekunden. Konzentriere dich auf dein Geschäft, nicht auf den Bildschirm.
+            <h3 className="text-lg sm:text-xl font-bold">Zeitersparnis</h3>
+            <p className="text-sm sm:text-base text-gray-500 leading-relaxed">
+              Verwandle Stunden mühsamer Schreibarbeit in Sekunden. Konzentriere dich auf dein Geschäft.
             </p>
           </div>
-          <div className="space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-white shadow-sm border border-black/5 flex items-center justify-center">
-              <ShieldCheck className="text-emerald-600 w-6 h-6" />
+          <div className="space-y-3 sm:space-y-4">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white shadow-sm border border-black/5 flex items-center justify-center">
+              <ShieldCheck className="text-emerald-600 w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="text-xl font-bold">Deeskalation</h3>
-            <p className="text-gray-500 leading-relaxed">
-              Unsere KI erkennt negative Stimmung und schlägt sofort professionelle, beruhigende Antworten vor.
+            <h3 className="text-lg sm:text-xl font-bold">Deeskalation</h3>
+            <p className="text-sm sm:text-base text-gray-500 leading-relaxed">
+              Unsere KI erkennt negative Stimmung und schlägt sofort professionelle Antworten vor.
             </p>
           </div>
         </div>
 
         {/* CTA Section (Replacing Pricing) */}
-        <div className="bg-emerald-600 rounded-[3rem] p-12 sm:p-20 text-white text-center relative overflow-hidden">
+        <div className="bg-emerald-600 rounded-3xl sm:rounded-[3rem] p-8 sm:p-20 text-white text-center relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
              <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-white blur-[120px] rounded-full" />
              <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-white blur-[120px] rounded-full" />
           </div>
           
-          <h2 className="text-3xl sm:text-5xl font-bold mb-6 relative z-10">100% Kostenlos für lokale Helden</h2>
-          <p className="text-emerald-50 mb-12 max-w-xl mx-auto relative z-10 text-lg">
-            Wir unterstützen lokale Unternehmen dabei, online sichtbarer zu werden. Nutze ReviewReflex AI völlig kostenlos und ohne Anmeldung.
+          <h2 className="text-2xl sm:text-5xl font-bold mb-4 sm:mb-6 relative z-10">100% Kostenlos für lokale Helden</h2>
+          <p className="text-emerald-50 mb-8 sm:mb-12 max-w-xl mx-auto relative z-10 text-base sm:text-lg">
+            Wir unterstützen lokale Unternehmen dabei, online sichtbarer zu werden. Nutze ReviewReflex AI völlig kostenlos.
           </p>
           <button 
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="bg-white text-emerald-600 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-emerald-50 transition-all shadow-xl shadow-black/10 relative z-10"
+            className="w-full sm:w-auto bg-white text-emerald-600 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-emerald-50 transition-all shadow-xl shadow-black/10 relative z-10"
           >
-            Jetzt Bewertung beantworten
+            Jetzt starten
           </button>
         </div>
       </main>
